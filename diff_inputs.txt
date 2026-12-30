@@ -1,2 +1,15 @@
-# main.c と ai.c の出力が食い違う入力を1行に1つ書く。
-# 食い違いがなければ「なし」とだけ書く。
+gcc -O2 -Wall -Wextra main.c -o main_prog
+gcc -O2 -Wall -Wextra ai.c -o ai_prog
+
+: > diff_inputs.txt
+for n in -100 -7 -5 -3 -1 0 1 3 4 5 6 7 9 10 14 15 21 35 105 210; do
+    out_main=$(printf "%d\n" "$n" | ./main_prog)
+    out_ai=$(printf "%d\n" "$n" | ./ai_prog)
+    if [ "$out_main" != "$out_ai" ]; then
+        printf "%d\n" "$n" >> diff_inputs.txt
+    fi
+done
+
+if [ ! -s diff_inputs.txt ]; then
+    printf "なし\n" > diff_inputs.txt
+fi
